@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tec CEM – Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./img/favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside>
+    <div class="sidebar-logo">
+      <img src="./img/favicon.png" alt="Tec CEM">
+      <span>Tec CEM</span>
+    </div>
+
+    <div class="sidebar-progress-label" id="sidebarProgressLabel">Progreso: 0%</div>
+    <div class="sidebar-progress-bar">
+      <div class="sidebar-progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+    </div>
+
+    <nav>
+      <ul id="navList">
+        <li data-module="intro">🎓 Introducción</li>
+        <li data-module="variables" class="active">💾 Variables</li>
+        <li data-module="condicionales" class="locked-nav">🔀 Condicionales</li>
+        <li data-module="bucles" class="locked-nav">🔁 Bucles</li>
+        <li data-module="funciones" class="locked-nav">Σ Funciones</li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-temario" onclick="showView('dashboard')">📋 Ver Temario</button>
+      <div class="sidebar-links">
+        <span>❓ Ayuda</span>
+        <span>⚙️ Configuración</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+    <header>
+      <div class="welcome">
+        <h1>Hola, Estudiante 👋</h1>
+        <p id="headerSubtitle">Continúa donde lo dejaste.</p>
+      </div>
+      <div class="progress-card">
+        <div class="pct" id="headerPct">0%</div>
+        <div>
+          <div class="pct-label">Progreso del Curso</div>
+          <div class="pct-sub" id="headerCompleted">0 de 5 completados</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======= VIEW: DASHBOARD ======= -->
+    <div class="view active" id="view-dashboard">
+      <section class="grid-modules" id="modulesGrid">
+        <!-- Cards se generan con JS -->
+      </section>
+    </div>
+
+    <!-- ======= VIEW: QUIZ ======= -->
+    <div class="view" id="view-quiz">
+      <div class="lesson-header">
+        <button class="back-btn" onclick="showView('dashboard')">← Volver</button>
+        <div>
+          <div class="lesson-title" id="quizTitle">Quiz de Variables</div>
+          <div class="lesson-subtitle" id="quizSubtitle">Responde todas las preguntas</div>
+        </div>
+      </div>
+
+      <div class="quiz-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="quiz-counter" id="quizCounter">Pregunta 1 de 5</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <pre class="quiz-code" id="quizCode" style="display:none"></pre>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+
+        <div class="quiz-actions">
+          <button class="btn-confirm" id="btnConfirm" onclick="confirmAnswer()" disabled>Confirmar</button>
+          <button class="btn-next" id="btnNext" onclick="nextQuestion()">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= VIEW: RESULTS ======= -->
+    <div class="view" id="view-results">
+      <div class="lesson-header">
+        <button class="back-btn" onclick="showView('dashboard')">← Volver</button>
+        <div>
+          <div class="lesson-title">Resultados del Quiz</div>
+        </div>
+      </div>
+
+      <div class="results-card">
+        <span class="results-emoji" id="resultsEmoji">🎉</span>
+        <div class="results-title" id="resultsTitle">¡Excelente!</div>
+        <div class="results-sub" id="resultsSub">Completaste el quiz de Variables.</div>
+        <div class="results-score" id="resultsScore">5/5</div>
+        <div class="results-score-label" id="resultsScoreLabel">respuestas correctas</div>
+        <div class="results-actions">
+          <button class="btn-retry" onclick="retryQuiz()">🔁 Reintentar</button>
+          <button class="btn-dashboard" onclick="showView('dashboard')">Ver Temario</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
